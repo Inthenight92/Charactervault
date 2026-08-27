@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#151515" />
+  <title>Character Vault</title>
+  <style>
+:root{color-scheme:dark;--bg:#0c0d0f;--panel:#15171b;--panel2:#1c1f24;--line:#2b2f36;--text:#f4f2ed;--muted:#9da3ad;--accent:#d94b43;--accent2:#f07067;--good:#51c97a;--warn:#e4b857;--bad:#ea6a66;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% -20%,#2a1718 0,transparent 34%),var(--bg);color:var(--text);min-height:100vh}button,input,select,textarea{font:inherit}button{color:inherit}.topbar{height:72px;padding:0 max(20px,calc((100% - 1260px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(12,13,15,.92);position:sticky;top:0;z-index:20;backdrop-filter:blur(16px)}.brand{display:flex;gap:12px;align-items:center;background:none;border:0;text-align:left;cursor:pointer}.brandmark{display:grid;place-items:center;width:40px;height:40px;background:var(--accent);font-weight:900;border-radius:10px;box-shadow:inset 0 0 0 1px #ff928a44}.brand b{display:block;font-size:16px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.top-actions{display:flex;align-items:center;gap:10px}.data-pill{display:flex;gap:7px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:8px 11px;color:var(--muted);font-size:12px}.data-pill i{width:8px;height:8px;border-radius:50%;background:var(--warn)}.data-pill.online i{background:var(--good)}.data-pill.offline i{background:var(--bad)}.icon-btn,.buttonlike,.hero-actions button,.builder-nav button,.builder-top>button,.section-title>button{border:1px solid var(--line);background:var(--panel);padding:10px 14px;border-radius:10px;cursor:pointer}.page{width:min(1260px,calc(100% - 32px));margin:0 auto;padding:36px 0 80px}.hero{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--accent2)}h1{font-size:clamp(34px,5vw,58px);margin:5px 0 4px;letter-spacing:-.04em}h2{letter-spacing:-.025em}.hero p,.section-head p{color:var(--muted);max-width:700px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap}.primary{border:1px solid #ff777055!important;background:linear-gradient(#de554d,#bd3933)!important;color:white!important;font-weight:800;cursor:pointer}.primary:hover{filter:brightness(1.07)}.vault-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:16px}.character-card{background:linear-gradient(145deg,var(--panel),#111317);border:1px solid var(--line);border-radius:17px;overflow:hidden}.character-main{display:flex;gap:16px;width:100%;padding:19px;background:none;border:0;text-align:left;cursor:pointer}.portrait-placeholder,.review-avatar,.sheet-avatar{display:grid;place-items:center;flex:0 0 auto;width:68px;height:68px;border-radius:16px;background:linear-gradient(145deg,#312426,#16171a);border:1px solid #5c3537;font-size:23px;font-weight:900}.character-meta{min-width:0}.character-meta h3{font-size:23px;margin:3px 0}.character-meta p{margin:0;color:var(--muted)}.mini-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.mini-stats span{padding:6px 8px;background:#0d0f12;border:1px solid var(--line);border-radius:7px;font-size:11px;color:var(--muted)}.mini-stats b{color:var(--text)}.card-actions{display:flex;justify-content:flex-end;gap:5px;padding:9px;border-top:1px solid var(--line)}.card-actions button{border:0;background:none;color:var(--muted);padding:7px 9px;cursor:pointer}.danger-quiet:hover{color:var(--bad)!important}.empty-state{grid-column:1/-1;text-align:center;border:1px dashed var(--line);padding:70px 20px;border-radius:18px;color:var(--muted)}.empty-state h2{color:var(--text)}.big-die{font-weight:900;font-size:28px;color:var(--accent2)}.roadmap-note{margin-top:20px;border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--muted);font-size:13px}.builder-shell{max-width:1040px;margin:0 auto}.builder-top{display:flex;align-items:center;gap:20px;margin-bottom:20px}.builder-progress{display:flex;flex:1;justify-content:center;gap:5px}.step{display:flex;align-items:center;gap:5px;color:var(--muted)}.step span{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);font-size:11px}.step small{display:none}.step.active span{background:var(--accent);border-color:var(--accent)}.step.done span{border-color:#4e765b;color:var(--good)}.builder-panel{background:rgba(21,23,27,.92);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,42px);min-height:560px}.section-head h2{font-size:clamp(28px,4vw,42px);margin:5px 0 0}.builder-nav{display:flex;align-items:center;justify-content:space-between;margin-top:14px}.builder-nav span{color:var(--muted);font-size:12px}.builder-nav button{min-width:110px}.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}.form-grid label,.form-stack label,.hp-workbench label,#dice-form label,#hp-form label{display:grid;gap:6px;color:var(--muted);font-size:12px}.form-grid input,.form-grid select,.form-stack input,.form-stack select,.hp-workbench input,.search-label input,#dice-form input,#hp-form input,.browser-toolbar input,.score-input,.notes{width:100%;background:#0e1013;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px;outline:none}.form-grid input:focus,.form-stack input:focus,input:focus,textarea:focus,select:focus{border-color:#8c4444;box-shadow:0 0 0 3px #d94b4318}.subhead{margin-top:32px}.choice-grid{display:grid;gap:12px}.choice-grid.two{grid-template-columns:repeat(2,1fr)}.choice-grid.three{grid-template-columns:repeat(3,1fr)}.choice-card{display:grid;text-align:left;gap:6px;background:var(--panel2);border:1px solid var(--line);padding:18px;border-radius:13px;cursor:pointer}.choice-card span{color:var(--muted);font-size:13px}.choice-card.selected,.class-card.selected,.list-choice.selected{border-color:#a64c48;background:#2a1c1e;box-shadow:inset 0 0 0 1px #a64c48}.class-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.class-card{position:relative;display:flex;min-height:130px;flex-direction:column;align-items:flex-start;gap:5px;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:16px;cursor:pointer}.class-card b{font-size:17px}.class-card small{color:var(--muted)}.class-card em{font-style:normal;font-size:10px;color:var(--accent2);margin-top:auto}.class-die{font-weight:900;color:#777f8b}.source-banner{margin-top:18px;padding:12px;border:1px solid #31593e;background:#122419;border-radius:10px;color:#a5d8b3}.split-panels{display:grid;grid-template-columns:1fr 1fr;gap:20px}.search-label{display:block;margin-bottom:8px;color:var(--muted);font-size:11px}.option-list{max-height:390px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:5px;background:#101216}.list-choice{display:flex;justify-content:space-between;width:100%;border:1px solid transparent;border-radius:8px;background:none;padding:10px;text-align:left;cursor:pointer}.list-choice small{color:var(--muted)}.segmented{display:flex;border:1px solid var(--line);padding:4px;border-radius:12px;background:#0d0f12;width:max-content;max-width:100%;overflow:auto}.segmented button{white-space:nowrap;border:0;background:none;padding:9px 13px;border-radius:8px;cursor:pointer}.segmented button.active{background:var(--panel2)}.points-meter{display:flex;align-items:baseline;gap:9px;margin:20px 0;color:var(--muted)}.points-meter b{font-size:34px;color:var(--good)}.points-meter.bad b,.skill-counter.bad b{color:var(--bad)}.roll-callout{display:flex;align-items:center;gap:13px;margin:20px 0}.roll-callout span{color:var(--muted)}.roll-results{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:15px}.roll-results span{background:#0e1013;border:1px solid var(--line);border-radius:9px;padding:8px;text-align:center}.roll-results small,.roll-results b{display:block}.roll-results small{font-size:9px;color:var(--muted)}.roll-results b{font-size:20px}.ability-editor{display:grid;gap:7px}.ability-row{display:grid;grid-template-columns:1fr auto 54px;gap:15px;align-items:center;background:#101216;border:1px solid var(--line);border-radius:10px;padding:11px 13px}.ability-row>div:first-child b,.ability-row>div:first-child small{display:block}.ability-row small{color:var(--muted)}.score-controls{display:flex;align-items:center;gap:8px}.score-controls button{width:38px;height:38px;border:1px solid var(--line);background:var(--panel2);border-radius:9px}.score-input{width:90px}.mod-badge{display:grid;place-items:center;width:48px;height:38px;border-radius:8px;background:#272a30;font-weight:900}.hp-workbench{margin-top:30px;display:grid;place-items:center;gap:16px;border:1px dashed var(--line);border-radius:16px;padding:40px}.hp-total{font-size:52px;font-weight:900}.primary.huge{font-size:20px;padding:16px 26px}.hp-roll-result{text-align:center}.hp-roll-result span,.hp-roll-result b{display:block}.hp-roll-result b{font-size:46px}.skill-counter{margin:15px 0;color:var(--muted)}.skill-counter b{font-size:26px;color:var(--good)}.skills-builder{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.skill-pick{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#101216;border-radius:10px;padding:10px 12px;opacity:.62}.skill-pick.allowed{opacity:1}.skill-pick input{width:18px;height:18px}.skill-pick span{flex:1}.skill-pick b,.skill-pick small{display:block}.skill-pick small{color:var(--muted)}.skill-pick em{font-style:normal;font-weight:800}.review-hero{display:flex;gap:15px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:20px}.review-hero h2{margin:0;font-size:28px}.review-hero p,.review-hero span{margin:3px 0;color:var(--muted)}.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-top:18px}.review-grid>div{background:#101216;border:1px solid var(--line);padding:13px;border-radius:10px}.review-grid small,.review-grid b{display:block}.review-grid small{color:var(--muted)}.review-grid b{font-size:21px}.review-grid em{font-style:normal;font-size:11px;color:var(--muted)}.sheet-identity{display:grid;grid-template-columns:auto auto minmax(220px,1fr) auto;align-items:center;gap:15px}.sheet-identity>button{align-self:start;border:0;background:none;color:var(--muted);cursor:pointer}.sheet-title h1{font-size:36px;margin:2px 0}.sheet-title p{color:var(--muted);margin:0}.sheet-vitals{display:flex;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--panel)}.sheet-vitals>*{min-width:74px;padding:10px 13px;border:0;border-left:1px solid var(--line);background:none;text-align:center}.sheet-vitals>*:first-child{border-left:0}.sheet-vitals small,.sheet-vitals b{display:block}.sheet-vitals small{font-size:9px;color:var(--muted)}.sheet-vitals b{font-size:18px}.sheet-tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-top:25px;overflow:auto}.sheet-tabs button{border:0;background:none;padding:13px 18px;color:var(--muted);text-transform:capitalize;cursor:pointer;border-bottom:2px solid transparent}.sheet-tabs button.active{color:var(--text);border-color:var(--accent)}.sheet-content{padding-top:18px}.sheet-columns{display:grid;grid-template-columns:1fr 1.15fr;gap:16px}.sheet-section{border:1px solid var(--line);background:rgba(21,23,27,.72);border-radius:14px;padding:16px;margin-bottom:16px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:13px}.section-title h2{font-size:19px;margin:0}.section-title small{color:var(--muted)}.section-title>button.small,.primary.small{padding:8px 10px}.ability-cards{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.ability-cards button{border:1px solid var(--line);background:#0f1114;border-radius:10px;padding:10px 5px;cursor:pointer}.ability-cards small,.ability-cards b,.ability-cards span{display:block}.ability-cards small{color:var(--muted);font-size:9px}.ability-cards b{font-size:22px}.ability-cards span{font-weight:800;color:var(--accent2)}.save-grid,.skill-sheet{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}.save-grid button,.skill-sheet button{display:flex;justify-content:space-between;align-items:center;border:0;background:#101216;border-radius:7px;padding:8px 10px;cursor:pointer;text-align:left}.save-grid span,.skill-sheet span{font-size:12px}.skill-sheet small{color:var(--muted);margin-left:5px;font-size:9px}.quick-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.quick-strip>*{border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:13px;text-align:center}.quick-strip button{cursor:pointer}.quick-strip b,.quick-strip span{display:block}.quick-strip b{font-size:22px}.quick-strip span{font-size:10px;color:var(--muted)}.action-list,.spell-list{display:grid;gap:6px}.action-row,.spell-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;width:100%;border:1px solid var(--line);background:#101216;border-radius:10px;padding:13px;text-align:left;cursor:pointer}.action-row span b,.action-row span small,.spell-row span b,.spell-row span small{display:block}.action-row small,.spell-row small{color:var(--muted)}.action-row em{font-size:20px;font-style:normal;font-weight:900;color:var(--accent2)}.action-row i,.spell-row i{font-size:25px;color:#555}.inline-empty{padding:24px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);text-align:center}.history-list{display:grid;gap:4px}.history-list>div{display:flex;justify-content:space-between;background:#101216;padding:9px 11px;border-radius:7px}.history-list b,.history-list small{display:block}.history-list small{color:var(--muted)}.history-list strong{font-size:20px}.spell-statbar{display:flex;gap:8px;align-items:stretch;margin-bottom:16px}.spell-statbar>div{min-width:110px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px}.spell-statbar small,.spell-statbar b{display:block}.spell-statbar small{font-size:9px;color:var(--muted)}.spell-statbar b{font-size:18px}.spell-statbar .primary{margin-left:auto}.spell-row{grid-template-columns:42px 1fr auto auto}.spell-level{width:32px;height:32px;display:grid!important;place-items:center!important;background:#292c31;border-radius:50%;font-weight:900}.spell-tags{color:var(--accent2);font-weight:900;letter-spacing:.1em}.feature-list{display:grid;gap:5px}.feature-list article{background:#101216;border-radius:8px;padding:10px}.feature-list b,.feature-list small{display:block}.feature-list small{color:var(--muted)}.notes{min-height:350px;resize:vertical}.modal-backdrop{position:fixed;inset:0;background:#050607cc;z-index:100;display:grid;place-items:center;padding:18px;overflow:auto}.modal{width:min(520px,100%);background:#17191e;border:1px solid #343941;border-radius:17px;box-shadow:0 30px 80px #000a;padding:18px}.modal.wide{width:min(850px,100%)}.modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px}.modal-head h2{margin:0}.modal-head button{border:0;background:none;font-size:28px;color:var(--muted);cursor:pointer}.modal-lead{color:var(--muted)}.roll-mode{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.roll-mode button,.quick-dice button,.spell-roll-actions button,.hp-buttons button{border:1px solid var(--line);background:#22252b;border-radius:9px;padding:11px;cursor:pointer}.roll-mode button:hover{border-color:#8e4a47}.dice-result{margin-top:14px;text-align:center;background:#0e1013;border:1px solid var(--line);border-radius:13px;padding:16px}.dice-result>small{color:var(--muted);text-transform:capitalize}.dice-result>div:not(.dice-detail){display:flex;justify-content:center;align-items:center;gap:8px}.dice-result>div span{font-size:26px}.dice-result>div em{font-style:normal;color:var(--muted)}.dice-result>b{display:block;font-size:58px;line-height:1}.dice-result strong{display:block;color:var(--good);margin-top:7px}.dice-result.fumble strong{color:var(--bad)}.dice-detail{color:var(--muted);font-size:11px;margin:8px}.quick-dice{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:12px}.quick-dice button{padding:9px 3px}.dice-tray form,#hp-form{display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px}.attack-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0}.attack-summary>div{border:1px solid var(--line);background:#101216;padding:10px;border-radius:9px}.attack-summary small,.attack-summary b{display:block}.attack-summary small{font-size:9px;color:var(--muted)}.full{width:100%;padding:12px;margin-top:8px}.form-stack{display:grid;gap:13px;margin-top:14px}.spell-modal-meta{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.spell-modal-meta span{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 8px}.spell-desc{max-height:230px;overflow:auto;color:#c9ccd2;line-height:1.55;font-size:13px}.spell-roll-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}.spell-roll-actions h3{width:100%;font-size:13px}.browser-toolbar{display:grid;grid-template-columns:1fr auto;gap:7px;margin:10px 0}.browser-toolbar button{border:1px solid var(--line);background:#22252b;border-radius:9px}.browser-list{max-height:540px;overflow:auto;display:grid;gap:4px}.browser-list button{display:grid;grid-template-columns:40px 1fr auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:9px;background:#101216;padding:9px;text-align:left;cursor:pointer}.browser-list b,.browser-list small{display:block}.browser-list small{color:var(--muted)}.browser-list em{font-style:normal;font-size:18px;color:var(--good)}.loading,.errorbox{padding:30px;text-align:center;color:var(--muted)}.errorbox{color:#ff9d99}.hp-now{text-align:center;margin:15px}.hp-now small,.hp-now b{display:block}.hp-now b{font-size:42px}.hp-buttons{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:12px}.toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);z-index:200;background:#272a30;border:1px solid #454a53;padding:11px 16px;border-radius:999px;box-shadow:0 10px 35px #0008}.buttonlike{display:inline-flex;align-items:center;cursor:pointer}.toast{font-size:13px}
+@media (min-width:900px){.step small{display:block}.builder-progress{gap:14px}}@media(max-width:850px){.data-pill{display:none}.sheet-identity{grid-template-columns:auto 1fr}.sheet-identity>button{grid-column:1/-1}.sheet-avatar{grid-column:1}.sheet-title{grid-column:2}.sheet-vitals{grid-column:1/-1;width:100%}.sheet-vitals>*{flex:1}.sheet-columns{grid-template-columns:1fr}.choice-grid.three,.split-panels{grid-template-columns:1fr}.ability-cards{grid-template-columns:repeat(3,1fr)}}@media(max-width:620px){.page{width:min(100% - 20px,1260px);padding-top:20px}.topbar{height:62px;padding:0 10px}.brand small,.icon-btn span{display:none}.hero{align-items:flex-start;flex-direction:column}.hero-actions{width:100%}.hero-actions>*{flex:1;justify-content:center}.builder-panel{padding:18px;min-height:0}.builder-top{align-items:flex-start}.builder-progress{overflow:hidden}.step{flex:1}.step span{width:24px;height:24px}.builder-nav span{display:none}.builder-nav button{min-width:0}.choice-grid.two,.skills-builder{grid-template-columns:1fr}.class-grid{grid-template-columns:repeat(2,1fr)}.roll-results{grid-template-columns:repeat(3,1fr)}.ability-row{grid-template-columns:1fr auto 48px}.roll-callout{align-items:flex-start;flex-direction:column}.sheet-title h1{font-size:28px}.sheet-vitals{overflow:auto}.sheet-vitals>*{min-width:66px}.quick-strip{grid-template-columns:repeat(2,1fr)}.spell-statbar{display:grid;grid-template-columns:repeat(3,1fr)}.spell-statbar .primary{grid-column:1/-1;margin-left:0}.roll-mode{grid-template-columns:1fr}.quick-dice{grid-template-columns:repeat(4,1fr)}.attack-summary{grid-template-columns:1fr}.hp-buttons{grid-template-columns:repeat(3,1fr)}.modal-backdrop{padding:8px;align-items:end}.modal{border-radius:17px 17px 0 0}.browser-list{max-height:55vh}}
+
+html { background:#151515; overscroll-behavior:none; }
+body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); -webkit-tap-highlight-color: transparent; }
+button, .buttonlike, input, select, textarea { touch-action: manipulation; }
+@media (max-width: 560px) {
+  .topbar { position: sticky; top: 0; z-index: 20; }
+  .page { padding-left: 12px; padding-right: 12px; }
+}
+
+</style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+
+/* ---- storage.js ---- */
+const DB_NAME = 'character-vault';
+const DB_VERSION = 1;
+const STORE = 'characters';
+
+function openDb() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: 'id' });
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function tx(mode, fn) {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(STORE, mode);
+    const store = transaction.objectStore(STORE);
+    let result;
+    try { result = fn(store); } catch (err) { reject(err); return; }
+    transaction.oncomplete = () => resolve(result);
+    transaction.onerror = () => reject(transaction.error);
+  });
+}
+
+async function listCharacters() {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const req = db.transaction(STORE, 'readonly').objectStore(STORE).getAll();
+    req.onsuccess = () => resolve((req.result || []).sort((a,b) => (b.updatedAt || '').localeCompare(a.updatedAt || '')));
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function getCharacter(id) {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const req = db.transaction(STORE, 'readonly').objectStore(STORE).get(id);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function saveCharacter(character) {
+  character.updatedAt = new Date().toISOString();
+  if (!character.createdAt) character.createdAt = character.updatedAt;
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const t = db.transaction(STORE, 'readwrite');
+    t.objectStore(STORE).put(character);
+    t.oncomplete = () => resolve(character);
+    t.onerror = () => reject(t.error);
+  });
+}
+
+async function deleteCharacter(id) {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const t = db.transaction(STORE, 'readwrite');
+    t.objectStore(STORE).delete(id);
+    t.oncomplete = () => resolve();
+    t.onerror = () => reject(t.error);
+  });
+}
+
+
+/* ---- dice.js ---- */
+function rng(max) { return Math.floor(Math.random() * max) + 1; }
+
+function rollDie(faces, count = 1) {
+  const rolls = Array.from({length: Math.max(1, count)}, () => rng(faces));
+  return { rolls, total: rolls.reduce((a,b)=>a+b,0) };
+}
+
+function rollD20(mod = 0, mode = 'normal') {
+  const a = rng(20);
+  const b = mode === 'normal' ? null : rng(20);
+  const natural = mode === 'advantage' ? Math.max(a,b) : mode === 'disadvantage' ? Math.min(a,b) : a;
+  return { natural, secondary: b, modifier: Number(mod) || 0, total: natural + (Number(mod) || 0), mode };
+}
+
+function rollExpression(expression) {
+  const clean = String(expression || '').toLowerCase().replace(/\s+/g,'');
+  if (!clean) throw new Error('Enter a dice expression.');
+  const parts = clean.match(/[+-]?[^+-]+/g) || [];
+  if (!parts.length) throw new Error('Invalid dice expression.');
+  const details = [];
+  let total = 0;
+  for (const raw of parts) {
+    const sign = raw.startsWith('-') ? -1 : 1;
+    const token = raw.replace(/^[+-]/,'');
+    const dice = token.match(/^(\d*)d(\d+)$/);
+    if (dice) {
+      const count = Math.min(100, Math.max(1, Number(dice[1] || 1)));
+      const faces = Math.min(1000, Math.max(2, Number(dice[2])));
+      const result = rollDie(faces, count);
+      total += sign * result.total;
+      details.push({ type:'dice', sign, count, faces, rolls:result.rolls, subtotal: sign * result.total });
+    } else if (/^\d+(\.\d+)?$/.test(token)) {
+      const value = Number(token) * sign;
+      total += value;
+      details.push({ type:'number', value });
+    } else {
+      throw new Error(`Unsupported term: ${raw}`);
+    }
+  }
+  return { expression: clean, total, details };
+}
+
+function roll4d6DropLowest() {
+  const rolls = rollDie(6, 4).rolls.sort((a,b)=>a-b);
+  return { rolls, dropped: rolls[0], total: rolls.slice(1).reduce((a,b)=>a+b,0) };
+}
+
+
+/* ---- dnd5e.js ---- */
+const ABILITIES = ['str','dex','con','int','wis','cha'];
+const ABILITY_LABELS = {str:'Strength',dex:'Dexterity',con:'Constitution',int:'Intelligence',wis:'Wisdom',cha:'Charisma'};
+const SKILLS = [
+  ['Acrobatics','dex'],['Animal Handling','wis'],['Arcana','int'],['Athletics','str'],['Deception','cha'],['History','int'],['Insight','wis'],['Intimidation','cha'],['Investigation','int'],['Medicine','wis'],['Nature','int'],['Perception','wis'],['Performance','cha'],['Persuasion','cha'],['Religion','int'],['Sleight of Hand','dex'],['Stealth','dex'],['Survival','wis']
+].map(([name,ability])=>({name, ability, id:name.toLowerCase().replaceAll(' ','-')}));
+
+const FALLBACK_CLASSES = [
+  {name:'Barbarian',slug:'barbarian',hd:12,primary:'str',saves:['str','con'],skillCount:2,skills:['animal-handling','athletics','intimidation','nature','perception','survival']},
+  {name:'Bard',slug:'bard',hd:8,primary:'cha',saves:['dex','cha'],skillCount:3,skills:SKILLS.map(s=>s.id),spellcastingAbility:'cha'},
+  {name:'Cleric',slug:'cleric',hd:8,primary:'wis',saves:['wis','cha'],skillCount:2,skills:['history','insight','medicine','persuasion','religion'],spellcastingAbility:'wis'},
+  {name:'Druid',slug:'druid',hd:8,primary:'wis',saves:['int','wis'],skillCount:2,skills:['arcana','animal-handling','insight','medicine','nature','perception','religion','survival'],spellcastingAbility:'wis'},
+  {name:'Fighter',slug:'fighter',hd:10,primary:'str',saves:['str','con'],skillCount:2,skills:['acrobatics','animal-handling','athletics','history','insight','intimidation','perception','survival']},
+  {name:'Monk',slug:'monk',hd:8,primary:'dex',saves:['str','dex'],skillCount:2,skills:['acrobatics','athletics','history','insight','religion','stealth']},
+  {name:'Paladin',slug:'paladin',hd:10,primary:'str',saves:['wis','cha'],skillCount:2,skills:['athletics','insight','intimidation','medicine','persuasion','religion'],spellcastingAbility:'cha'},
+  {name:'Ranger',slug:'ranger',hd:10,primary:'dex',saves:['str','dex'],skillCount:3,skills:['animal-handling','athletics','insight','investigation','nature','perception','stealth','survival'],spellcastingAbility:'wis'},
+  {name:'Rogue',slug:'rogue',hd:8,primary:'dex',saves:['dex','int'],skillCount:4,skills:['acrobatics','athletics','deception','insight','intimidation','investigation','perception','performance','persuasion','sleight-of-hand','stealth']},
+  {name:'Sorcerer',slug:'sorcerer',hd:6,primary:'cha',saves:['con','cha'],skillCount:2,skills:['arcana','deception','insight','intimidation','persuasion','religion'],spellcastingAbility:'cha'},
+  {name:'Warlock',slug:'warlock',hd:8,primary:'cha',saves:['wis','cha'],skillCount:2,skills:['arcana','deception','history','intimidation','investigation','nature','religion'],spellcastingAbility:'cha'},
+  {name:'Wizard',slug:'wizard',hd:6,primary:'int',saves:['int','wis'],skillCount:2,skills:['arcana','history','insight','investigation','medicine','religion'],spellcastingAbility:'int'},
+  {name:'Artificer',slug:'artificer',hd:8,primary:'int',saves:['con','int'],skillCount:2,skills:['arcana','history','investigation','medicine','nature','perception','sleight-of-hand'],spellcastingAbility:'int'}
+];
+
+const SPECIES_2014 = ['Dragonborn','Dwarf','Elf','Gnome','Half-Elf','Half-Orc','Halfling','Human','Tiefling'];
+const SPECIES_2024 = ['Aasimar','Dragonborn','Dwarf','Elf','Gnome','Goliath','Halfling','Human','Orc','Tiefling'];
+const BACKGROUNDS = ['Acolyte','Charlatan','Criminal','Entertainer','Folk Hero','Guild Artisan','Hermit','Noble','Outlander','Sage','Sailor','Soldier','Urchin'];
+
+function modifier(score) { return Math.floor(((Number(score)||10)-10)/2); }
+function profBonus(level) { return 2 + Math.floor((Math.max(1, Number(level)||1)-1)/4); }
+function fmtMod(n) { return n >= 0 ? `+${n}` : String(n); }
+
+function pointBuyCost(score) {
+  const table = {8:0,9:1,10:2,11:3,12:4,13:5,14:7,15:9};
+  return table[score] ?? 999;
+}
+function pointBuySpent(abilities) { return ABILITIES.reduce((sum,a)=>sum+pointBuyCost(Number(abilities[a])),0); }
+
+function defaultCharacter() {
+  return {
+    id: crypto.randomUUID(), system:'dnd5e', ruleset:'2024', name:'', playerName:'', level:1,
+    className:'Fighter', classSource:'fallback', classData:null, species:'Human', background:'Soldier',
+    abilities:{str:15,dex:14,con:13,int:10,wis:12,cha:8}, abilityMethod:'pointbuy',
+    skills:{}, hp:{max:12,current:12,temp:0,method:'fixed',history:[]}, ac:12, speed:30,
+    attacks:[], spells:[], features:[], notes:'', rollHistory:[],
+  };
+}
+
+function computeSkillMod(character, skill) {
+  const base = modifier(character.abilities[skill.ability]);
+  const rank = character.skills?.[skill.id] || 0;
+  return base + profBonus(character.level) * rank;
+}
+
+function inferAttackModifier(character, ability='str', proficient=true) {
+  return modifier(character.abilities[ability]) + (proficient ? profBonus(character.level) : 0);
+}
+
+function spellStats(character) {
+  const cls = FALLBACK_CLASSES.find(c=>c.name===character.className);
+  const ability = character.classData?.spellcastingAbility || cls?.spellcastingAbility || null;
+  if (!ability) return {ability:null, attack:0, dc:8+profBonus(character.level)};
+  const mod = modifier(character.abilities[ability]);
+  return {ability, attack:mod+profBonus(character.level), dc:8+mod+profBonus(character.level)};
+}
+
+
+/* ---- fivetools.js ---- */
+const DEFAULT_BASE = 'https://raw.githubusercontent.com/5etools-mirror-3/5etools-src/main/data';
+
+function cleanTagString(value) {
+  return String(value ?? '')
+    .replace(/\{@(?:damage|dice|scaledamage) ([^}|]+)(?:\|[^}]*)?\}/g, '$1')
+    .replace(/\{@(?:spell|item|skill|condition|sense|action|status|feat|class|race|background) ([^}|]+)(?:\|[^}]*)?\}/g, '$1')
+    .replace(/\{@(?:b|i|note) ([^}]+)\}/g, '$1')
+    .replace(/\{@[^ ]+ ([^}|]+)(?:\|[^}]*)?\}/g, '$1');
+}
+
+function textFromEntries(entries) {
+  if (entries == null) return '';
+  if (typeof entries === 'string') return cleanTagString(entries);
+  if (Array.isArray(entries)) return entries.map(textFromEntries).filter(Boolean).join('\n');
+  if (typeof entries === 'object') {
+    const title = entries.name ? `${cleanTagString(entries.name)}: ` : '';
+    if ('entries' in entries) return title + textFromEntries(entries.entries);
+    if ('entry' in entries) return title + textFromEntries(entries.entry);
+    if ('items' in entries) return textFromEntries(entries.items);
+  }
+  return '';
+}
+
+class FiveToolsProvider {
+  constructor(base = DEFAULT_BASE) { this.base = base.replace(/\/$/,''); this.cache = new Map(); }
+  async fetchJson(path) {
+    if (this.cache.has(path)) return this.cache.get(path);
+    const res = await fetch(`${this.base}/${path}`, {cache:'force-cache'});
+    if (!res.ok) throw new Error(`5etools request failed (${res.status})`);
+    const json = await res.json(); this.cache.set(path,json); return json;
+  }
+  async health() {
+    const data = await this.fetchJson('class/class-fighter.json');
+    return Boolean(data?.class?.length);
+  }
+  async getClass(slug, ruleset='2024') {
+    const data = await this.fetchJson(`class/class-${slug}.json`);
+    const source = ruleset === '2014' ? 'PHB' : 'XPHB';
+    const candidate = data.class?.find(c=>c.source===source) || data.class?.find(c=>ruleset==='2014' ? c.edition==='classic' : c.edition==='one') || data.class?.[0];
+    if (!candidate) throw new Error('Class not found');
+    const choose = candidate.startingProficiencies?.skills?.find(s=>s.choose)?.choose;
+    return {
+      name:candidate.name, source:candidate.source, edition:candidate.edition,
+      hd:candidate.hd?.faces || 8, saves:candidate.proficiency || [], spellcastingAbility:candidate.spellcastingAbility || null,
+      skillCount:choose?.count || 0, skills:(choose?.from || []).map(s=>String(s).toLowerCase().replaceAll(' ','-')),
+      classFeatures:candidate.classFeatures || [], subclassTitle:candidate.subclassTitle || 'Subclass',
+      raw:candidate
+    };
+  }
+  async getRaces(ruleset='2024') {
+    const data = await this.fetchJson('races.json');
+    const source = ruleset === '2014' ? 'PHB' : 'XPHB';
+    const list = (data.race || []).filter(r => r.source===source || (ruleset==='2014' ? r.edition==='classic' : r.edition==='one'));
+    return (list.length ? list : data.race || []).map(r=>({name:r.name,source:r.source,speed:r.speed,entries:textFromEntries(r.entries)}));
+  }
+  async getBackgrounds(ruleset='2024') {
+    const data = await this.fetchJson('backgrounds.json');
+    const source = ruleset === '2014' ? 'PHB' : 'XPHB';
+    const list = (data.background || []).filter(r => r.source===source || (ruleset==='2014' ? r.edition==='classic' : r.edition==='one'));
+    return (list.length ? list : data.background || []).map(r=>({name:r.name,source:r.source,entries:textFromEntries(r.entries)}));
+  }
+  async getSpells(sources=['PHB','XPHB']) {
+    const index = await this.fetchJson('spells/index.json');
+    const valid = sources.filter(s=>index[s]);
+    const all = [];
+    for (const source of valid) {
+      const data = await this.fetchJson(`spells/${index[source]}`);
+      for (const s of data.spell || []) all.push(this.normalizeSpell(s));
+    }
+    return all.sort((a,b)=>a.level-b.level || a.name.localeCompare(b.name));
+  }
+  normalizeSpell(s) {
+    const rawText = JSON.stringify([s.entries,s.entriesHigherLevel]);
+    const rolls = [...rawText.matchAll(/\{@(?:damage|dice|scaledamage)\s+([^}|]+)/g)].map(m=>m[1]).filter((v,i,a)=>a.indexOf(v)===i);
+    return {
+      name:s.name, source:s.source, level:s.level, school:s.school, ritual:Boolean(s.meta?.ritual),
+      concentration:Boolean(s.duration?.some(d=>d.concentration)),
+      spellAttack:Array.isArray(s.spellAttack) ? s.spellAttack : [],
+      damageTypes:s.damageInflict || [], rolls,
+      description:textFromEntries(s.entries), higher:textFromEntries(s.entriesHigherLevel), raw:s
+    };
+  }
+}
+
+const fiveTools = new FiveToolsProvider();
+
+
+/* ---- app.js ---- */
+const root = document.querySelector('#app');
+const state = {
+  view:'vault', characters:[], current:null, tab:'overview', builder:null, step:0,
+  modal:null, dataStatus:'checking', dataMessage:'Checking 5etools…', remoteRaces:null, remoteBackgrounds:null,
+  spellLibrary:[], spellSearch:'', toast:'',
+};
+const builderSteps = ['Basics','Class','Species & Background','Abilities','Hit Points','Skills','Review'];
+const STANDARD_ARRAY = [15,14,13,12,10,8];
+const SCHOOL = {A:'Abjuration',C:'Conjuration',D:'Divination',E:'Enchantment',V:'Evocation',I:'Illusion',N:'Necromancy',T:'Transmutation'};
+
+function esc(value='') { return String(value).replace(/[&<>'"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c])); }
+function clamp(n,min,max){ return Math.min(max,Math.max(min,Number(n)||0)); }
+function clsData(character){ return character.classData || FALLBACK_CLASSES.find(c=>c.name===character.className) || FALLBACK_CLASSES[0]; }
+function abilityMod(character,a){ return modifier(character.abilities[a]); }
+function showToast(message){ state.toast=message; render(); setTimeout(()=>{ if(state.toast===message){state.toast='';render();}},2200); }
+
+async function init(){
+  state.characters = await listCharacters().catch(()=>[]);
+  render();
+  fiveTools.health().then(()=>{ state.dataStatus='online'; state.dataMessage='5etools connected'; render(); }).catch(()=>{ state.dataStatus='offline'; state.dataMessage='5etools unavailable — fallback data active'; render(); });
+}
+
+function appHeader(){
+  return `<header class="topbar">
+    <button class="brand" data-action="home" aria-label="Character Vault home"><span class="brandmark">CV</span><span><b>Character Vault</b><small>local-first RPG character manager</small></span></button>
+    <div class="top-actions">
+      <span class="data-pill ${state.dataStatus}"><i></i>${esc(state.dataMessage)}</span>
+      <button class="icon-btn" data-action="open-dice" title="Dice roller">🎲 <span>Dice</span></button>
+    </div>
+  </header>`;
+}
+
+function render(){
+  root.innerHTML = `${appHeader()}<main class="page">${state.view==='vault'?renderVault():state.view==='builder'?renderBuilder():renderSheet()}</main>${renderModal()}${state.toast?`<div class="toast">${esc(state.toast)}</div>`:''}`;
+}
+
+function renderVault(){
+  const cards = state.characters.length ? state.characters.map(c=>{
+    const mod = spellStats(c);
+    return `<article class="character-card">
+      <button class="character-main" data-action="open-character" data-id="${c.id}">
+        <div class="portrait-placeholder">${esc((c.name||'?').slice(0,2).toUpperCase())}</div>
+        <div class="character-meta"><span class="eyebrow">${c.ruleset==='2014'?'D&D 5e • 2014':'D&D 5e • 2024'}</span><h3>${esc(c.name||'Unnamed Adventurer')}</h3><p>Level ${c.level} ${esc(c.className)} • ${esc(c.species||'Unknown Species')}</p>
+        <div class="mini-stats"><span>HP <b>${c.hp?.current ?? c.hp?.max}/${c.hp?.max}</b></span><span>AC <b>${c.ac ?? 10}</b></span>${mod.ability?`<span>Spell DC <b>${mod.dc}</b></span>`:''}</div></div>
+      </button>
+      <div class="card-actions"><button data-action="export-character" data-id="${c.id}">Export</button><button class="danger-quiet" data-action="delete-character" data-id="${c.id}">Delete</button></div>
+    </article>`;
+  }).join('') : `<div class="empty-state"><div class="big-die">d20</div><h2>Your vault is empty</h2><p>Create your first character and the app will keep it locally on this device.</p></div>`;
+  return `<section class="hero"><div><span class="eyebrow">YOUR CHARACTERS</span><h1>Character Vault</h1><p>Build, store, roll and play without turning your character sheet into paperwork.</p></div><div class="hero-actions"><button class="primary" data-action="new-character">＋ Create Character</button><label class="buttonlike">Import JSON<input id="import-character" type="file" accept="application/json,.json" hidden></label></div></section>
+  <section class="vault-grid">${cards}</section>
+  <section class="roadmap-note"><b>System architecture:</b> D&D 5e is active now. The vault, roller and storage layers are system-neutral so PF2e can be added as a separate rules engine later.</section>`;
+}
+
+function renderBuilder(){
+  const c = state.builder;
+  const progress = builderSteps.map((s,i)=>`<div class="step ${i===state.step?'active':''} ${i<state.step?'done':''}"><span>${i<state.step?'✓':i+1}</span><small>${s}</small></div>`).join('');
+  return `<div class="builder-shell"><div class="builder-top"><button data-action="cancel-builder">← Vault</button><div class="builder-progress">${progress}</div></div>
+    <section class="builder-panel">${renderBuilderStep(c)}</section>
+    <div class="builder-nav"><button ${state.step===0?'disabled':''} data-action="builder-prev">← Back</button><span>Step ${state.step+1} of ${builderSteps.length}</span>${state.step===builderSteps.length-1?`<button class="primary" data-action="builder-finish">Create Character</button>`:`<button class="primary" data-action="builder-next">Continue →</button>`}</div>
+  </div>`;
+}
+
+function renderBuilderStep(c){
+  if(state.step===0) return `<div class="section-head"><span class="eyebrow">START HERE</span><h2>Who are we building?</h2><p>The ruleset is stored with the character, so your vault can mix 2014 and 2024 characters.</p></div>
+  <div class="form-grid"><label>Character name<input name="name" value="${esc(c.name)}" placeholder="e.g. Bloopwad"></label><label>Player name<input name="playerName" value="${esc(c.playerName||'')}" placeholder="Optional"></label><label>Starting level<input name="level" type="number" min="1" max="20" value="${c.level}"></label></div>
+  <h3 class="subhead">Ruleset</h3><div class="choice-grid two"><button class="choice-card ${c.ruleset==='2014'?'selected':''}" data-action="set-ruleset" data-value="2014"><b>D&D 5e — 2014</b><span>Classic PHB-era rules and legacy sources.</span></button><button class="choice-card ${c.ruleset==='2024'?'selected':''}" data-action="set-ruleset" data-value="2024"><b>D&D 5e — 2024</b><span>Revised Player's Handbook rules.</span></button></div>`;
+
+  if(state.step===1) return `<div class="section-head"><span class="eyebrow">CLASS</span><h2>Choose your class</h2><p>Selecting a class attempts to load its matching ${c.ruleset} entry from 5etools. If that fails, the app keeps working with its local rules skeleton.</p></div><div class="class-grid">${FALLBACK_CLASSES.map(k=>`<button class="class-card ${c.className===k.name?'selected':''}" data-action="choose-class" data-slug="${k.slug}" data-name="${k.name}"><span class="class-die">d${k.hd}</span><b>${k.name}</b><small>Primary ${ABILITY_LABELS[k.primary] || k.primary.toUpperCase()}</small>${k.spellcastingAbility?`<em>Spellcaster</em>`:''}</button>`).join('')}</div>${c.classData?`<div class="source-banner">Loaded <b>${esc(c.classData.name)} • ${esc(c.classData.source)}</b> from 5etools.</div>`:''}`;
+
+  if(state.step===2){
+    const species = state.remoteRaces?.length ? state.remoteRaces : (c.ruleset==='2014'?SPECIES_2014:SPECIES_2024).map(name=>({name,source:'Fallback'}));
+    const bgs = state.remoteBackgrounds?.length ? state.remoteBackgrounds : BACKGROUNDS.map(name=>({name,source:'Fallback'}));
+    return `<div class="section-head"><span class="eyebrow">ORIGIN</span><h2>Species & background</h2><p>Remote source entries are labeled by source. Full trait-choice resolution is a next-build milestone; this version stores your selections now.</p></div>
+    <div class="split-panels"><div><h3>Species</h3><label class="search-label">Search<input id="species-search" placeholder="Filter species…"></label><div class="option-list" id="species-list">${species.slice(0,80).map(r=>`<button class="list-choice ${c.species===r.name?'selected':''}" data-action="choose-species" data-name="${esc(r.name)}"><span>${esc(r.name)}</span><small>${esc(r.source||'')}</small></button>`).join('')}</div></div>
+    <div><h3>Background</h3><label class="search-label">Search<input id="background-search" placeholder="Filter backgrounds…"></label><div class="option-list" id="background-list">${bgs.slice(0,100).map(r=>`<button class="list-choice ${c.background===r.name?'selected':''}" data-action="choose-background" data-name="${esc(r.name)}"><span>${esc(r.name)}</span><small>${esc(r.source||'')}</small></button>`).join('')}</div></div></div>`;
+  }
+
+  if(state.step===3){
+    const spent = pointBuySpent(c.abilities), remain=27-spent;
+    return `<div class="section-head"><span class="eyebrow">ABILITY SCORES</span><h2>Pick the method your table uses</h2><p>Rolls are visible, but nothing is locked: you can still type a DM-approved score afterward.</p></div>
+    <div class="segmented">${[['pointbuy','Point Buy'],['standard','Standard Array'],['roll','Roll 4d6'],['manual','Manual']].map(([v,l])=>`<button data-action="ability-method" data-value="${v}" class="${c.abilityMethod===v?'active':''}">${l}</button>`).join('')}</div>
+    ${c.abilityMethod==='pointbuy'?`<div class="points-meter ${remain<0?'bad':''}"><b>${remain}</b> points remaining <small>${spent}/27 spent</small></div>`:''}
+    ${c.abilityMethod==='roll'?`<div class="roll-callout"><button class="primary" data-action="roll-abilities">🎲 Roll six scores</button><span>4d6, drop the lowest die for each score.</span></div>`:''}
+    ${c.abilityRolls?.length?`<div class="roll-results">${c.abilityRolls.map((r,i)=>`<span><small>${r.rolls.join(', ')}; drop ${r.dropped}</small><b>${r.total}</b></span>`).join('')}</div>`:''}
+    <div class="ability-editor">${ABILITIES.map((a,i)=>`<div class="ability-row"><div><b>${ABILITY_LABELS[a]}</b><small>${a.toUpperCase()}</small></div>${c.abilityMethod==='pointbuy'?`<div class="score-controls"><button data-action="ability-dec" data-ability="${a}" ${c.abilities[a]<=8?'disabled':''}>−</button><strong>${c.abilities[a]}</strong><button data-action="ability-inc" data-ability="${a}" ${c.abilities[a]>=15 || remain<=0?'disabled':''}>＋</button></div>`:`<input class="score-input" type="number" min="1" max="30" name="ability-${a}" value="${c.abilities[a]}">`}<span class="mod-badge">${fmtMod(modifier(c.abilities[a]))}</span></div>`).join('')}</div>`;
+  }
+
+  if(state.step===4){
+    const k=clsData(c), con=modifier(c.abilities.con), fixed=fixedHpTotal(c);
+    return `<div class="section-head"><span class="eyebrow">HIT POINTS</span><h2>How are we setting HP?</h2><p>For this first build, the result becomes your starting maximum. Level-by-level HP history is already stored so leveling can use it later.</p></div>
+    <div class="choice-grid three">${[['fixed','Fixed / Max',`d${k.hd} max + CON`],['roll','Roll HP',`Roll d${k.hd} + CON`],['manual','Force Input','Enter the exact max HP']].map(([v,l,d])=>`<button class="choice-card ${c.hp.method===v?'selected':''}" data-action="hp-method" data-value="${v}"><b>${l}</b><span>${d}</span></button>`).join('')}</div>
+    <div class="hp-workbench">${c.hp.method==='fixed'?`<p>Level 1: max d${k.hd} + CON. Later levels: fixed average + CON.</p><div class="hp-total">${fixed} HP</div>`:c.hp.method==='roll'?`<button class="primary huge" data-action="roll-hp">🎲 Roll d${k.hd}</button>${c.hp.lastRoll?`<div class="hp-roll-result"><span>${c.level>1?`Rolled levels 2–${c.level}: ${c.hp.lastRoll.die}`:`Level 1 uses the class Hit Die maximum`} • CON ${fmtMod(con)} / level</span><b>${c.hp.max} HP</b></div>`:''}`:`<label>Maximum HP<input name="manual-hp" type="number" min="1" max="9999" value="${c.hp.max||1}"></label>`}</div>`;
+  }
+
+  if(state.step===5){
+    const k=clsData(c), chosen=Object.values(c.skills||{}).filter(v=>v>0).length;
+    return `<div class="section-head"><span class="eyebrow">SKILLS</span><h2>Choose class skill proficiencies</h2><p>${k.skillCount?`${k.name} normally chooses ${k.skillCount} from the highlighted class list.`:'Choose the proficiencies appropriate for your character.'} The sheet will make every skill clickable for rolls.</p></div><div class="skill-counter ${chosen>(k.skillCount||99)?'bad':''}"><b>${chosen}</b> selected ${k.skillCount?`/ ${k.skillCount} class choices`:''}</div><div class="skills-builder">${SKILLS.map(s=>{const allowed=!k.skills?.length||k.skills.includes(s.id);return `<label class="skill-pick ${allowed?'allowed':''}"><input type="checkbox" data-skill="${s.id}" ${c.skills[s.id]?'checked':''}><span><b>${s.name}</b><small>${ABILITY_LABELS[s.ability]}</small></span><em>${fmtMod(modifier(c.abilities[s.ability])+(c.skills[s.id]?profBonus(c.level):0))}</em></label>`}).join('')}</div>`;
+  }
+
+  const k=clsData(c);
+  return `<div class="section-head"><span class="eyebrow">REVIEW</span><h2>${esc(c.name||'Your character')} is ready for the vault</h2><p>This creates the live sheet. You can add attacks and import spells immediately afterward.</p></div>
+  <div class="review-hero"><div class="review-avatar">${esc((c.name||'?').slice(0,2).toUpperCase())}</div><div><h2>${esc(c.name||'Unnamed Adventurer')}</h2><p>Level ${c.level} ${esc(c.className)} • ${esc(c.species)} • ${esc(c.background)}</p><span>${c.ruleset==='2014'?'D&D 5e 2014':'D&D 5e 2024'} • d${k.hd} Hit Die</span></div></div>
+  <div class="review-grid"><div><small>MAX HP</small><b>${c.hp.max}</b></div><div><small>AC</small><b>${10+modifier(c.abilities.dex)}</b></div><div><small>PROF</small><b>${fmtMod(profBonus(c.level))}</b></div>${ABILITIES.map(a=>`<div><small>${a.toUpperCase()}</small><b>${c.abilities[a]} <em>${fmtMod(modifier(c.abilities[a]))}</em></b></div>`).join('')}</div>`;
+}
+
+function renderSheet(){
+  const c=state.current, k=clsData(c), sp=spellStats(c);
+  const tabs=['overview','combat','spells','features','notes'];
+  return `<div class="sheet"><div class="sheet-identity"><button data-action="home">← Vault</button><div class="sheet-avatar">${esc((c.name||'?').slice(0,2).toUpperCase())}</div><div class="sheet-title"><span class="eyebrow">${c.ruleset==='2014'?'D&D 5E • 2014':'D&D 5E • 2024'}</span><h1>${esc(c.name)}</h1><p>Level ${c.level} ${esc(c.className)} • ${esc(c.species)} • ${esc(c.background)}</p></div><div class="sheet-vitals"><button data-action="edit-hp"><small>HP</small><b>${c.hp.current}/${c.hp.max}</b></button><div><small>AC</small><b>${c.ac}</b></div><button data-action="roll-initiative"><small>INIT</small><b>${fmtMod(modifier(c.abilities.dex))}</b></button><div><small>PROF</small><b>${fmtMod(profBonus(c.level))}</b></div></div></div>
+  <nav class="sheet-tabs">${tabs.map(t=>`<button data-action="sheet-tab" data-tab="${t}" class="${state.tab===t?'active':''}">${t}</button>`).join('')}</nav>
+  <section class="sheet-content">${state.tab==='overview'?renderOverview(c,k,sp):state.tab==='combat'?renderCombat(c):state.tab==='spells'?renderSpells(c,sp):state.tab==='features'?renderFeatures(c):renderNotes(c)}</section></div>`;
+}
+
+function renderOverview(c,k,sp){
+  return `<div class="sheet-columns"><div><section class="sheet-section"><div class="section-title"><h2>Abilities</h2><small>Tap to roll a check</small></div><div class="ability-cards">${ABILITIES.map(a=>`<button data-action="roll-check" data-label="${ABILITY_LABELS[a]} Check" data-mod="${modifier(c.abilities[a])}"><small>${a.toUpperCase()}</small><b>${c.abilities[a]}</b><span>${fmtMod(modifier(c.abilities[a]))}</span></button>`).join('')}</div></section>
+  <section class="sheet-section"><div class="section-title"><h2>Saving Throws</h2><small>Class proficiencies included</small></div><div class="save-grid">${ABILITIES.map(a=>{const prof=k.saves?.includes(a);const m=modifier(c.abilities[a])+(prof?profBonus(c.level):0);return `<button data-action="roll-check" data-label="${ABILITY_LABELS[a]} Save" data-mod="${m}"><span>${prof?'●':'○'} ${ABILITY_LABELS[a]}</span><b>${fmtMod(m)}</b></button>`}).join('')}</div></section></div>
+  <div><section class="sheet-section"><div class="section-title"><h2>Skills</h2><small>Tap any skill to roll</small></div><div class="skill-sheet">${SKILLS.map(s=>{const m=computeSkillMod(c,s);return `<button data-action="roll-check" data-label="${s.name}" data-mod="${m}"><span>${c.skills?.[s.id]?'●':'○'} ${s.name}<small>${s.ability.toUpperCase()}</small></span><b>${fmtMod(m)}</b></button>`}).join('')}</div></section></div></div>
+  <section class="quick-strip"><button data-action="sheet-tab" data-tab="combat"><b>${c.attacks.length}</b><span>Attacks</span></button><button data-action="sheet-tab" data-tab="spells"><b>${c.spells.length}</b><span>Spells</span></button>${sp.ability?`<div><b>${fmtMod(sp.attack)}</b><span>Spell Attack</span></div><div><b>${sp.dc}</b><span>Spell Save DC</span></div>`:''}</section>`;
+}
+
+function renderCombat(c){
+  const attacks = c.attacks.length ? c.attacks.map((a,i)=>`<button class="action-row" data-action="open-attack" data-index="${i}"><span><b>${esc(a.name)}</b><small>${esc(a.type||'Attack')} • ${esc(a.damage||'No damage')}</small></span><em>${fmtMod(a.attackBonus)}</em><i>›</i></button>`).join('') : `<div class="inline-empty">No attacks added yet. Add one and it becomes a one-tap roll action.</div>`;
+  return `<section class="sheet-section"><div class="section-title"><div><h2>Attacks & Actions</h2><small>Tap an attack → confirm roll mode → roll attack → roll damage.</small></div><button class="primary small" data-action="add-attack">＋ Add Attack</button></div><div class="action-list">${attacks}</div></section>
+  <section class="sheet-section"><div class="section-title"><h2>Recent Rolls</h2><button data-action="clear-history">Clear</button></div>${renderHistory(c)}</section>`;
+}
+
+function renderSpells(c,sp){
+  const spells=c.spells.length?c.spells.map((s,i)=>`<button class="spell-row" data-action="open-spell" data-index="${i}"><span class="spell-level">${s.level===0?'C':s.level}</span><span><b>${esc(s.name)}</b><small>${SCHOOL[s.school]||s.school||'Spell'} • ${esc(s.source||'')}</small></span><span class="spell-tags">${s.concentration?'C':''}${s.ritual?'R':''}</span><i>›</i></button>`).join(''):`<div class="inline-empty">No spells on this character yet. Import from the 5etools spell library or add them later as custom content.</div>`;
+  return `<section class="spell-statbar">${sp.ability?`<div><small>CASTING</small><b>${ABILITY_LABELS[sp.ability]}</b></div><div><small>ATTACK</small><b>${fmtMod(sp.attack)}</b></div><div><small>SAVE DC</small><b>${sp.dc}</b></div>`:`<div><small>CASTING</small><b>None</b></div>`}<button class="primary" data-action="browse-spells">＋ Import Spells</button></section><section class="sheet-section"><div class="section-title"><h2>Spells</h2><small>${c.spells.length} saved</small></div><div class="spell-list">${spells}</div></section>`;
+}
+
+function renderFeatures(c){
+  return `<section class="sheet-section"><div class="section-title"><h2>Features & Resources</h2><small>Full automatic class-feature resolution is scheduled for the next milestone.</small></div>${c.classData?.classFeatures?.length?`<div class="feature-list">${c.classData.classFeatures.slice(0,30).map(f=>`<article><b>${esc(typeof f==='string'?f.split('|')[0]:(f.classFeature||'Class Feature').split('|')[0])}</b><small>Imported class progression reference</small></article>`).join('')}</div>`:`<div class="inline-empty">Choose/reload a 5etools class entry to show its progression references here.</div>`}</section>`;
+}
+
+function renderNotes(c){ return `<section class="sheet-section"><div class="section-title"><h2>Notes</h2><small>Autosaves when you leave the field.</small></div><textarea id="character-notes" class="notes" placeholder="Backstory, reminders, campaign notes…">${esc(c.notes||'')}</textarea></section>`; }
+function renderHistory(c){
+  const h=(c.rollHistory||[]).slice(0,20); if(!h.length) return `<div class="inline-empty">Your rolls will appear here.</div>`;
+  return `<div class="history-list">${h.map(r=>`<div><span><b>${esc(r.label)}</b><small>${esc(r.detail||'')}</small></span><strong>${r.total}</strong></div>`).join('')}</div>`;
+}
+
+function modalShell(title,body,wide=false){return `<div class="modal-backdrop" data-action="close-modal"><div class="modal ${wide?'wide':''}" role="dialog" aria-modal="true" aria-label="${esc(title)}" data-modal-stop><div class="modal-head"><h2>${esc(title)}</h2><button data-action="close-modal">×</button></div>${body}</div></div>`}
+function rollModeButtons(action,extra=''){ return `<div class="roll-mode"><button data-action="${action}" data-mode="normal" ${extra}>Normal</button><button data-action="${action}" data-mode="advantage" ${extra}>Advantage</button><button data-action="${action}" data-mode="disadvantage" ${extra}>Disadvantage</button></div>`; }
+function d20Result(r){ return `<div class="dice-result ${r.natural===20?'crit':r.natural===1?'fumble':''}"><small>${r.mode==='normal'?'d20':r.mode} ${r.secondary?`• dice ${r.natural===r.secondary?'':`${r.natural}/${r.secondary}`}`:''}</small><div><span>${r.natural}</span><em>${fmtMod(r.modifier)}</em></div><b>${r.total}</b>${r.natural===20?'<strong>NATURAL 20</strong>':r.natural===1?'<strong>NATURAL 1</strong>':''}</div>`; }
+function expressionResult(r){return `<div class="dice-result"><small>${esc(r.expression)}</small><div class="dice-detail">${r.details.filter(d=>d.type==='dice').map(d=>`${d.count}d${d.faces}: [${d.rolls.join(', ')}]`).join(' • ')}</div><b>${r.total}</b></div>`}
+
+function renderModal(){
+  const m=state.modal; if(!m) return '';
+  if(m.type==='dice') return modalShell('Dice Roller',`<div class="dice-tray"><div class="quick-dice">${[4,6,8,10,12,20,100].map(d=>`<button data-action="quick-die" data-faces="${d}">d${d}</button>`).join('')}</div><form id="dice-form"><label>Dice expression<input name="expression" value="${esc(m.expression||'1d20')}" placeholder="2d6+4"></label><button class="primary" type="submit">Roll</button></form>${m.result?expressionResult(m.result):''}</div>`);
+  if(m.type==='check') return modalShell(m.label,`<p class="modal-lead">Modifier <b>${fmtMod(m.mod)}</b>. How do you want to roll?</p>${rollModeButtons('execute-check')}${m.result?d20Result(m.result):''}`);
+  if(m.type==='attack'){
+    const a=state.current.attacks[m.index];
+    return modalShell(a.name,`<div class="attack-summary"><div><small>ATTACK BONUS</small><b>${fmtMod(a.attackBonus)}</b></div><div><small>DAMAGE</small><b>${esc(a.damage||'—')}</b></div><div><small>TYPE</small><b>${esc(a.damageType||'—')}</b></div></div><p class="modal-lead">Confirm the roll mode before the app rolls.</p>${rollModeButtons('roll-attack',`data-index="${m.index}"`)}${m.attackResult?`${d20Result(m.attackResult)}<button class="primary full" data-action="roll-attack-damage" data-index="${m.index}">${m.attackResult.natural===20?'Roll Critical Damage':'Roll Damage'}</button>`:''}${m.damageResult?expressionResult(m.damageResult):''}`);
+  }
+  if(m.type==='addAttack'){
+    const c=state.current; return modalShell('Add Attack',`<form id="attack-form" class="form-stack"><label>Name<input name="name" required placeholder="Longsword"></label><div class="form-grid"><label>Attack ability<select name="ability">${ABILITIES.map(a=>`<option value="${a}" ${a==='str'?'selected':''}>${ABILITY_LABELS[a]}</option>`).join('')}</select></label><label>Proficient<select name="proficient"><option value="yes">Yes</option><option value="no">No</option></select></label><label>Damage<input name="damage" placeholder="1d8+3" value="1d8${modifier(c.abilities.str)>=0?'+':''}${modifier(c.abilities.str)}"></label><label>Damage type<input name="damageType" placeholder="Slashing"></label></div><button class="primary" type="submit">Add Attack</button></form>`);
+  }
+  if(m.type==='spell'){
+    const s=state.current.spells[m.index], sp=spellStats(state.current), hasAttack=s.spellAttack?.length>0;
+    return modalShell(s.name,`<div class="spell-modal-meta"><span>${s.level===0?'Cantrip':`Level ${s.level}`}</span><span>${SCHOOL[s.school]||s.school||''}</span><span>${esc(s.source||'')}</span></div><p class="spell-desc">${esc(s.description||'No description stored.').replaceAll('\n','<br>')}</p>${hasAttack&&sp.ability?`<h3>Spell Attack ${fmtMod(sp.attack)}</h3>${rollModeButtons('roll-spell-attack',`data-index="${m.index}"`)}`:''}${m.attackResult?d20Result(m.attackResult):''}${s.rolls?.length?`<div class="spell-roll-actions"><h3>Rolls detected in spell</h3>${s.rolls.map((r,i)=>`<button data-action="roll-spell-expression" data-index="${m.index}" data-roll-index="${i}">🎲 ${esc(r)}</button>`).join('')}</div>`:''}${m.damageResult?expressionResult(m.damageResult):''}` ,true);
+  }
+  if(m.type==='spells'){
+    const filtered=state.spellLibrary.filter(s=>!state.spellSearch || `${s.name} ${s.source} ${SCHOOL[s.school]||''}`.toLowerCase().includes(state.spellSearch.toLowerCase())).slice(0,80);
+    return modalShell('Import Spells from 5etools',`<div class="spell-browser"><div class="browser-toolbar"><input id="spell-search" value="${esc(state.spellSearch)}" placeholder="Search name, source, school…"><button data-action="load-spells">↻ Reload</button></div>${m.loading?`<div class="loading">Loading spell sources…</div>`:m.error?`<div class="errorbox">${esc(m.error)}</div>`:`<div class="browser-list">${filtered.map((s,i)=>`<button data-action="import-spell" data-key="${esc(s.name)}|${esc(s.source)}"><span class="spell-level">${s.level===0?'C':s.level}</span><span><b>${esc(s.name)}</b><small>${SCHOOL[s.school]||s.school||''} • ${esc(s.source)}</small></span><em>${state.current.spells.some(x=>x.name===s.name&&x.source===s.source)?'Added':'＋'}</em></button>`).join('')||'<div class="inline-empty">No matching spells.</div>'}</div>`}</div>`,true);
+  }
+  if(m.type==='hp') return modalShell('Hit Points',`<div class="hp-modal"><div class="hp-now"><small>CURRENT / MAX</small><b>${state.current.hp.current} / ${state.current.hp.max}</b></div><div class="hp-buttons"><button data-action="hp-adjust" data-value="-10">−10</button><button data-action="hp-adjust" data-value="-5">−5</button><button data-action="hp-adjust" data-value="-1">−1</button><button data-action="hp-adjust" data-value="1">+1</button><button data-action="hp-adjust" data-value="5">+5</button><button data-action="hp-adjust" data-value="10">+10</button></div><form id="hp-form"><label>Set current HP<input name="hp" type="number" min="0" max="${state.current.hp.max}" value="${state.current.hp.current}"></label><button class="primary" type="submit">Set</button></form></div>`);
+  return '';
+}
+
+async function refreshOriginData(){
+  state.remoteRaces=null; state.remoteBackgrounds=null;
+  try { const [r,b]=await Promise.all([fiveTools.getRaces(state.builder.ruleset),fiveTools.getBackgrounds(state.builder.ruleset)]); state.remoteRaces=r;state.remoteBackgrounds=b; } catch{}
+  render();
+}
+
+async function chooseClass(slug,name){
+  state.builder.className=name; state.builder.classData=null;
+  const local=FALLBACK_CLASSES.find(c=>c.name===name); if(local){const fixed=local.hd+modifier(state.builder.abilities.con); state.builder.hp.max=Math.max(1,fixed);state.builder.hp.current=state.builder.hp.max;}
+  render();
+  try { const remote=await fiveTools.getClass(slug,state.builder.ruleset); if(state.builder?.className===name){state.builder.classData=remote;const hp=remote.hd+modifier(state.builder.abilities.con);if(state.builder.hp.method==='fixed'){state.builder.hp.max=Math.max(1,hp);state.builder.hp.current=state.builder.hp.max;}render();} } catch{}
+}
+
+function validateStep(){
+  const c=state.builder;
+  if(state.step===0 && !c.name.trim()){showToast('Give the character a name first.'); return false;}
+  if(state.step===3 && c.abilityMethod==='pointbuy' && pointBuySpent(c.abilities)>27){showToast('Point buy is over 27 points.'); return false;}
+  if(state.step===4 && (!c.hp.max || c.hp.max<1)){showToast('Set valid hit points first.'); return false;}
+  return true;
+}
+
+function fixedHpTotal(c){const k=clsData(c),con=modifier(c.abilities.con),level=Math.max(1,Number(c.level)||1);const first=Math.max(1,(k.hd||8)+con);const later=Math.max(1,Math.floor((k.hd||8)/2)+1+con);return first+Math.max(0,level-1)*later;}
+function applyHpMethod(c){if(c.hp.method==='fixed'){c.hp.max=fixedHpTotal(c);c.hp.current=c.hp.max;}}
+function ensureDefaultsBeforeSave(c){
+  c.ac=Number(c.ac)||10+modifier(c.abilities.dex); c.hp.current=clamp(c.hp.current,0,c.hp.max);
+  if(!c.attacks.length){const str=modifier(c.abilities.str);c.attacks.push({name:'Unarmed Strike',type:'Melee Attack',ability:'str',attackBonus:inferAttackModifier(c,'str',true),damage:`1${str>=0?'+':''}${str}`,damageType:'Bludgeoning'});}
+  c.hp.history=c.hp.history||[]; if(!c.hp.history.length){if(c.hp.pendingHistory?.length)c.hp.history=c.hp.pendingHistory;else c.hp.history.push({level:c.level,method:c.hp.method,max:c.hp.max,createdAt:new Date().toISOString()});}delete c.hp.pendingHistory;
+}
+
+function addHistory(label,total,detail=''){
+  const c=state.current; c.rollHistory=c.rollHistory||[]; c.rollHistory.unshift({id:crypto.randomUUID(),time:new Date().toISOString(),label,total,detail}); c.rollHistory=c.rollHistory.slice(0,50); saveCharacter(c); syncCharacterList(c);
+}
+function syncCharacterList(c){const i=state.characters.findIndex(x=>x.id===c.id);if(i>=0)state.characters[i]=structuredClone(c);else state.characters.unshift(structuredClone(c));}
+function downloadJson(obj,filename){const json=JSON.stringify(obj,null,2);if(window.AndroidBridge?.exportJson){window.AndroidBridge.exportJson(json,filename);return;}const blob=new Blob([json],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),500);}
+
+root.addEventListener('click', async (e)=>{
+  const btn=e.target.closest('[data-action]'); if(!btn)return; const action=btn.dataset.action;
+  if(action==='close-modal' && btn.classList.contains('modal-backdrop') && e.target !== btn){ return; }
+  if(action==='home'){state.view='vault';state.current=null;state.modal=null;state.tab='overview';state.characters=await listCharacters();render();}
+  else if(action==='new-character'){state.builder=defaultCharacter();state.view='builder';state.step=0;render();}
+  else if(action==='cancel-builder'){state.view='vault';state.builder=null;render();}
+  else if(action==='builder-next'){if(validateStep()){state.step=Math.min(builderSteps.length-1,state.step+1);if(state.step===2)refreshOriginData();applyHpMethod(state.builder);render();}}
+  else if(action==='builder-prev'){state.step=Math.max(0,state.step-1);render();}
+  else if(action==='set-ruleset'){state.builder.ruleset=btn.dataset.value; state.builder.classData=null; state.remoteRaces=null;state.remoteBackgrounds=null;render();}
+  else if(action==='choose-class'){chooseClass(btn.dataset.slug,btn.dataset.name);}
+  else if(action==='choose-species'){state.builder.species=btn.dataset.name;render();}
+  else if(action==='choose-background'){state.builder.background=btn.dataset.name;render();}
+  else if(action==='ability-method'){
+    state.builder.abilityMethod=btn.dataset.value;
+    if(btn.dataset.value==='pointbuy')state.builder.abilities={str:8,dex:8,con:8,int:8,wis:8,cha:8};
+    if(btn.dataset.value==='standard')ABILITIES.forEach((a,i)=>state.builder.abilities[a]=STANDARD_ARRAY[i]);
+    render();
+  }
+  else if(action==='ability-inc'||action==='ability-dec'){
+    const a=btn.dataset.ability,n=state.builder.abilities[a]+(action==='ability-inc'?1:-1);if(n>=8&&n<=15){state.builder.abilities[a]=n;applyHpMethod(state.builder);render();}
+  }
+  else if(action==='roll-abilities'){const results=Array.from({length:6},roll4d6DropLowest);state.builder.abilityRolls=results;ABILITIES.forEach((a,i)=>state.builder.abilities[a]=results[i].total);applyHpMethod(state.builder);render();}
+  else if(action==='hp-method'){state.builder.hp.method=btn.dataset.value;applyHpMethod(state.builder);render();}
+  else if(action==='roll-hp'){const c=state.builder,k=clsData(c),con=modifier(c.abilities.con),level=Math.max(1,Number(c.level)||1);const rolled=level>1?rollDie(k.hd,level-1).rolls:[];const first=Math.max(1,k.hd+con);const later=rolled.map(d=>Math.max(1,d+con));c.hp.lastRoll={die:rolled.length?rolled.join(', '):`level 1 max (${k.hd})`,rolls:rolled};c.hp.max=first+later.reduce((a,b)=>a+b,0);c.hp.current=c.hp.max;c.hp.pendingHistory=[{level:1,die:k.hd,con,total:first,method:'max'},...later.map((total,i)=>({level:i+2,die:rolled[i],con,total,method:'roll'}))];render();}
+  else if(action==='builder-finish'){
+    if(!validateStep())return;ensureDefaultsBeforeSave(state.builder);await saveCharacter(state.builder);state.current=state.builder;syncCharacterList(state.builder);state.builder=null;state.view='sheet';state.tab='overview';render();showToast('Character saved to your vault.');
+  }
+  else if(action==='open-character'){state.current=structuredClone(state.characters.find(c=>c.id===btn.dataset.id));state.view='sheet';state.tab='overview';render();}
+  else if(action==='delete-character'){const c=state.characters.find(x=>x.id===btn.dataset.id);if(confirm(`Delete ${c?.name||'this character'} from this device?`)){await deleteCharacter(btn.dataset.id);state.characters=await listCharacters();render();}}
+  else if(action==='export-character'){const c=state.characters.find(x=>x.id===btn.dataset.id);if(c)downloadJson(c,`${(c.name||'character').replace(/[^a-z0-9]+/gi,'-').toLowerCase()}.json`);}
+  else if(action==='sheet-tab'){state.tab=btn.dataset.tab;render();}
+  else if(action==='open-dice'){state.modal={type:'dice',expression:'1d20'};render();}
+  else if(action==='close-modal'){state.modal=null;render();}
+  else if(action==='quick-die'){try{state.modal.result=rollExpression(`1d${btn.dataset.faces}`);state.modal.expression=`1d${btn.dataset.faces}`;render();}catch{}}
+  else if(action==='roll-check'){state.modal={type:'check',label:btn.dataset.label,mod:Number(btn.dataset.mod)};render();}
+  else if(action==='roll-initiative'){state.modal={type:'check',label:'Initiative',mod:modifier(state.current.abilities.dex)};render();}
+  else if(action==='execute-check'){const r=rollD20(state.modal.mod,btn.dataset.mode);state.modal.result=r;addHistory(state.modal.label,r.total,`${r.natural} ${fmtMod(r.modifier)} • ${r.mode}`);render();}
+  else if(action==='add-attack'){state.modal={type:'addAttack'};render();}
+  else if(action==='open-attack'){state.modal={type:'attack',index:Number(btn.dataset.index)};render();}
+  else if(action==='roll-attack'){const a=state.current.attacks[Number(btn.dataset.index)],r=rollD20(a.attackBonus,btn.dataset.mode);state.modal.attackResult=r;state.modal.damageResult=null;addHistory(`${a.name} Attack`,r.total,`${r.natural} ${fmtMod(r.modifier)} • ${r.mode}`);render();}
+  else if(action==='roll-attack-damage'){
+    const a=state.current.attacks[Number(btn.dataset.index)];let expr=a.damage||'0';if(state.modal.attackResult?.natural===20)expr=expr.replace(/(\d*)d(\d+)/g,(_,n,d)=>`${(Number(n)||1)*2}d${d}`);try{const r=rollExpression(expr);state.modal.damageResult=r;addHistory(`${a.name} Damage`,r.total,expr);render();}catch(err){showToast(err.message);}
+  }
+  else if(action==='browse-spells'){state.modal={type:'spells',loading:!state.spellLibrary.length,error:null};render();if(!state.spellLibrary.length)loadSpells();}
+  else if(action==='load-spells'){loadSpells(true);}
+  else if(action==='import-spell'){const [name,source]=btn.dataset.key.split('|');const s=state.spellLibrary.find(x=>x.name===name&&x.source===source);if(s&&!state.current.spells.some(x=>x.name===name&&x.source===source)){state.current.spells.push(structuredClone(s));await saveCharacter(state.current);syncCharacterList(state.current);showToast(`${name} added.`);render();}}
+  else if(action==='open-spell'){state.modal={type:'spell',index:Number(btn.dataset.index)};render();}
+  else if(action==='roll-spell-attack'){const sp=spellStats(state.current),s=state.current.spells[Number(btn.dataset.index)],r=rollD20(sp.attack,btn.dataset.mode);state.modal.attackResult=r;addHistory(`${s.name} Spell Attack`,r.total,`${r.natural} ${fmtMod(r.modifier)} • ${r.mode}`);render();}
+  else if(action==='roll-spell-expression'){const s=state.current.spells[Number(btn.dataset.index)],expr=s.rolls[Number(btn.dataset.rollIndex)];try{const r=rollExpression(expr);state.modal.damageResult=r;addHistory(`${s.name} Roll`,r.total,expr);render();}catch(err){showToast(err.message);}}
+  else if(action==='edit-hp'){state.modal={type:'hp'};render();}
+  else if(action==='hp-adjust'){state.current.hp.current=clamp(state.current.hp.current+Number(btn.dataset.value),0,state.current.hp.max);await saveCharacter(state.current);syncCharacterList(state.current);render();}
+  else if(action==='clear-history'){state.current.rollHistory=[];await saveCharacter(state.current);syncCharacterList(state.current);render();}
+});
+
+root.addEventListener('click',e=>{if(e.target.closest('[data-modal-stop]'))e.stopPropagation();});
+
+root.addEventListener('input',(e)=>{
+  if(state.view==='builder'&&state.builder){
+    const c=state.builder,n=e.target.name;
+    if(n==='name'||n==='playerName')c[n]=e.target.value;
+    if(n==='level')c.level=clamp(e.target.value,1,20);
+    if(n?.startsWith('ability-')){const a=n.slice(8);c.abilities[a]=clamp(e.target.value,1,30);applyHpMethod(c);}
+    if(n==='manual-hp'){c.hp.max=Math.max(1,Number(e.target.value)||1);c.hp.current=c.hp.max;}
+  }
+  if(e.target.id==='spell-search'){state.spellSearch=e.target.value;render();const input=root.querySelector('#spell-search');if(input){input.focus();input.setSelectionRange(input.value.length,input.value.length);}}
+  if(e.target.id==='species-search')filterOptions('species-list',e.target.value);
+  if(e.target.id==='background-search')filterOptions('background-list',e.target.value);
+});
+
+root.addEventListener('change', async (e)=>{
+  if(e.target.matches('[data-skill]')&&state.builder){state.builder.skills[e.target.dataset.skill]=e.target.checked?1:0;render();}
+  if(e.target.id==='character-notes'&&state.current){state.current.notes=e.target.value;await saveCharacter(state.current);syncCharacterList(state.current);}
+  if(e.target.id==='import-character'&&e.target.files?.[0]){
+    try{const text=await e.target.files[0].text(),c=JSON.parse(text);if(!c.id)c.id=crypto.randomUUID();ensureDefaultsBeforeSave(c);await saveCharacter(c);state.characters=await listCharacters();render();showToast(`${c.name||'Character'} imported.`);}catch{showToast('That file is not a valid Character Vault JSON file.');}
+  }
+});
+
+root.addEventListener('submit',async(e)=>{
+  e.preventDefault();
+  if(e.target.id==='dice-form'){try{state.modal.expression=new FormData(e.target).get('expression');state.modal.result=rollExpression(state.modal.expression);render();}catch(err){showToast(err.message);}}
+  if(e.target.id==='attack-form'){
+    const f=new FormData(e.target),ability=f.get('ability'),proficient=f.get('proficient')==='yes';
+    state.current.attacks.push({name:String(f.get('name')),type:'Attack',ability,proficient,attackBonus:inferAttackModifier(state.current,ability,proficient),damage:String(f.get('damage')||'0'),damageType:String(f.get('damageType')||'')});
+    await saveCharacter(state.current);syncCharacterList(state.current);state.modal=null;render();showToast('Attack added.');
+  }
+  if(e.target.id==='hp-form'){const hp=Number(new FormData(e.target).get('hp'));state.current.hp.current=clamp(hp,0,state.current.hp.max);await saveCharacter(state.current);syncCharacterList(state.current);state.modal=null;render();}
+});
+
+function filterOptions(id,q){const list=root.querySelector(`#${id}`);if(!list)return;for(const b of list.querySelectorAll('.list-choice'))b.hidden=!b.textContent.toLowerCase().includes(q.toLowerCase());}
+
+async function loadSpells(force=false){
+  state.modal={type:'spells',loading:true,error:null};render();
+  try{const sources=state.current.ruleset==='2014'?['PHB','XGE','TCE']:['XPHB'];state.spellLibrary=await fiveTools.getSpells(sources);state.modal={type:'spells',loading:false,error:null};}
+  catch(err){state.modal={type:'spells',loading:false,error:`Could not load the remote spell library: ${err.message}`};}
+  render();
+}
+
+window.CharacterVaultAndroidBack = function(){
+  if(state.modal){ state.modal=null; render(); return true; }
+  if(state.view==='builder'){
+    if(state.step>0){ state.step--; render(); return true; }
+    state.view='vault'; state.builder=null; render(); return true;
+  }
+  if(state.view==='sheet'){
+    state.view='vault'; state.current=null; state.tab='overview'; render(); return true;
+  }
+  return false;
+};
+
+init();
+
+
+</script>
+</body>
+</html>
